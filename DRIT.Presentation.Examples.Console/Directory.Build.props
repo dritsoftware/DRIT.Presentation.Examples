@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="DRIT.Presentation" Version="26.*" />
+    <PackageReference Include="DRIT.Pdf" Version="26.*" />
+    <PackageReference Include="DRIT.Drawing" Version="26.*" />
+  </ItemGroup>
+</Project>
