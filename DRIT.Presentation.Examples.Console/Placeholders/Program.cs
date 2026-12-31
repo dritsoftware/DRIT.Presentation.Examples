@@ -20,7 +20,8 @@ title.FormattedText.Text = "Quarterly field report";
 
 var effectiveBody = slide.Content.Shapes
     .OfType<Shape>()
-    .First(shape => shape.PlaceholderType == PlaceholderType.Body);
+    // the content placeholder of Title and Content has no type of its own: it is an object placeholder, as in PowerPoint
+    .First(shape => shape.PlaceholderType == PlaceholderType.Object);
 var body = slide.Content.Shapes.MaterializeEffectiveShape(
     effectiveBody,
     EffectiveShapeField.Text);

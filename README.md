@@ -1,6 +1,6 @@
 # DRIT.Presentation
 
-A pure-managed, cross-platform .NET library for creating, reading, and manipulating presentation documents — **PPTX**, **PPTM**, **PPSX**, **PPSM**, and **ODP** — with full support for **charts**, **tables**, **SmartArt**, **shapes**, **animations** and **transitions**, **comments** and **speaker notes**, **audio/video media**, **digital signatures** (XAdES-BES), **AES-256 encryption**, **VBA macros**, and **PDF/image/SVG/HTML export**.
+A pure-managed, cross-platform .NET library for creating, reading, and manipulating presentation documents — **PPTX**, **PPTM**, **PPSX**, **PPSM**, and **ODP** — with full support for **charts**, **tables**, **SmartArt**, **shapes**, **animations** and **transitions**, **comments** and **speaker notes**, **audio/video media**, **digital signatures** (XML signature), **AES-256 encryption**, **VBA macros**, and **PDF/image/SVG/HTML export**.
 
 DRIT.Presentation is built around a clean-room **OOXML (ECMA-376) and ODF implementation**: the entire stack — package model, OpenXML reader/writer, binary PPT reader, drawing model, chart hierarchy, animation timeline, and signing ceremony — is implemented in source, with no third-party presentation dependencies.
 
@@ -48,7 +48,7 @@ Key positioning:
 - **Full chart hierarchy.** 30+ chart types (Column, Bar, Line, Pie, Scatter, Bubble, Treemap, Sunburst, Waterfall, Funnel, Histogram, Map, Pareto, and more) with category labels, series, axes, legends, and 3-D rotation.
 - **Complete drawing model.** Shapes (180+ auto-shapes), fills (solid, gradient, pattern, picture), lines, effects (shadow, glow, reflection), group shapes, connectors, tables with built-in styles, SmartArt, ink, and OLE objects.
 - **Animation and transitions.** 20+ transition types (Fade, Push, Wipe, Morph, Wheel, Zoom) and a full animation timeline with entrance, emphasis, exit, and motion-path effects.
-- **Digital signatures.** XAdES-BES signing with qualifying properties and signer role; append and validate signatures; remove signatures.
+- **Digital signatures.** XML signatures with signer role; append and validate signatures; remove signatures.
 - **Cross-format conversion.** Load PPTX, save as ODP (and vice-versa) with conversion-issue diagnostics; export to PDF, PNG/JPEG/TIFF, SVG, and HTML.
 - **Integrated with DRIT.Pdf.** PDF export with compliance (PDF/A-1b, PDF/A-2b), bookmarks, and encryption.
 - **Integrated with DRIT.Drawing.** Advanced graphics, font support, and image format coverage.
@@ -68,9 +68,9 @@ Key positioning:
 - **Comments and notes:** add, locate, and remove slide comments with author and position; modern comment threads with status; speaker notes.
 - **Hyperlinks and navigation:** external URL and email links; internal slide-to-slide jumps; slide zoom, section zoom, and summary zoom frames.
 - **Slide show:** loop, use timings, browse mode, custom shows; read-only recommendation.
-- **Modify protection:** password-protected modification via `modifyVerifier` (PBKDF2/SHA-512).
+- **Modify protection:** password-protected modification via `modifyVerifier` (SHA-512).
 - **Encryption:** AES-256 (ECMA-376 Agile) PPTX encryption with password-protected opening.
-- **Digital signatures:** XAdES-BES with qualifying properties and signer role; append and validate signatures; remove signatures.
+- **Digital signatures:** XML signatures with signer role; append and validate signatures; remove signatures.
 - **VBA macros:** `VbaProject` with modules, references, and password protection.
 - **Metadata:** built-in summary (Title, Author, Subject, Keywords) and statistics; custom properties; sensitivity labels; custom XML parts.
 - **Conversion:** PDF (PDF/A-1b, PDF/A-2b, bookmarks, encryption), images (PNG, JPEG, BMP, TIFF), SVG, HTML, ODP.
@@ -409,7 +409,7 @@ using DRIT.Presentation;
 var presentation = new Presentation();
 presentation.AddSlide();
 
-// Sign with a PFX certificate (XAdES-BES)
+// Sign with a PFX certificate (XML signature)
 var certificate = new X509Certificate2("certificate.pfx", "password");
 presentation.SaveSigned("signed.pptx", new PptxDigitalSignatureSaveOptions
 {
@@ -454,8 +454,8 @@ loaded.Save("macros_edited.pptm");
 | Capability | Implementation |
 |---|---|
 | AES-256 encryption | `PptxSaveOptions` with `EncryptionMode.Ecma376Agile` and `Password` |
-| Modify protection | `ModifyProtection.SetPassword()` (PBKDF2/SHA-512, `modifyVerifier`) |
-| XAdES-BES signing | `PptxDigitalSignatureSaveOptions` with `Certificate` and `SignerRole` |
+| Modify protection | `ModifyProtection.SetPassword()` (SHA-512, `modifyVerifier`) |
+| Signing | `PptxDigitalSignatureSaveOptions` with `Certificate` and `SignerRole` |
 | Append signatures | `Presentation.AppendDigitalSignatures(path, signatures)` |
 | Validate signatures | `Presentation.ListDigitalSignatures(path)` |
 | Remove signatures | `Presentation.RemoveDigitalSignatures(path)` |
@@ -491,6 +491,8 @@ This repository contains **runnable console examples** for DRIT.Presentation. Th
 | `Protection` | PPTX password encryption and write-protection (modify verifier). |
 | `VBA` | Create a VBA module, add code, and edit existing code in a macro-enabled presentation. |
 | `ConvertToPdf` | Export a presentation to PDF with compliance and bookmark options. |
+| `ConvertToXps` | Export a presentation to XPS. |
+| `LoadUntrustedFiles` | Limit what a file may expand to and list what could not be read. |
 | `ConvertToImage` | Export slides as PNG, JPEG, and TIFF images. |
 | `ShapeFills` | Compare solid, gradient, and pattern shape fills. |
 | `LineFormatting` | Configure line width, dash, compound, join, and arrow styles. |
@@ -533,6 +535,6 @@ The examples target `net48` to match the DRIT.Presentation package.
 
 ## License
 
-DRIT.Presentation is a **closed-source, commercial product** of DR-IT Ltd. The examples in this repository are provided for evaluation and learning. See the [product page](https://www.dritsoftware.com/netpresentation) for licensing terms.
+DRIT.Presentation is a **closed-source, commercial product** of DR-IT Ltd. The examples in this repository are provided for evaluation and learning. See the [product page](https://www.dritsoftware.com/drit-presentation/) for licensing terms.
 
-[Home](https://www.dritsoftware.com) | [Product Page](https://www.dritsoftware.com/netpresentation) | [NuGet](https://www.nuget.org/packages/DRIT.Presentation)
+[Home](https://www.dritsoftware.com) | [Product Page](https://www.dritsoftware.com/drit-presentation/) | [NuGet](https://www.nuget.org/packages/DRIT.Presentation)

@@ -108,9 +108,7 @@ These examples generate their own small inputs, so they run without vendor
 fixtures. `SmartArt` reports the inspection surface because the public API does
 not construct a complete rendered SmartArt diagram. `MotionPaths` attaches the
 public path model to a slide animation and writes a PowerPoint-readable
-`p:animMotion` timing node. The `Themes` and
-`WriteProtection` examples also report their authored model state: newly
-generated packages currently reload the source theme/protection defaults.
+`p:animMotion` timing node.
 Sensitivity-label recognition and enforcement remain external Microsoft
 Purview tenant behavior.
 
@@ -133,3 +131,10 @@ certificates at runtime, so no PFX file or secret is required. Production
 signing should replace those certificates with a trusted certificate. The
 export examples require the local renderer, available fonts, and the library
 license configuration used by the host application.
+
+## Examples 67-68
+
+| # | Project | Focus |
+|---:|---|---|
+| 67 | `ConvertToXps` | XPS export |
+| 68 | `LoadUntrustedFiles` | Limits for untrusted files |

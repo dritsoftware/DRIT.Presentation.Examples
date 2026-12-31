@@ -1,7 +1,6 @@
 using DRIT.Presentation;
 using DRIT.Presentation.Drawing;
 using DRIT.Presentation.Office;
-using DRIT.Presentation.Office.Constraints;
 
 var outputDirectory = Path.Combine(Environment.CurrentDirectory, "Out");
 Directory.CreateDirectory(outputDirectory);

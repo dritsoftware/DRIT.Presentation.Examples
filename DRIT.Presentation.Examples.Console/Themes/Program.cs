@@ -25,4 +25,3 @@ var loaded = Presentation.Load(outputPath);
 Console.WriteLine($"Saved: {outputPath}");
 Console.WriteLine($"Requested theme: {requestedThemeName}, accent 1: {requestedAccent1}");
 Console.WriteLine($"Reloaded theme: {loaded.ThemeSettings.Name}, accent 1: {loaded.ThemeSettings.Accent1}");
-Console.WriteLine("Minimal generated packages currently reload the source theme defaults; use a theme fixture for preservation testing.");

@@ -22,5 +22,4 @@ loaded.Save(clearedPath);
 Console.WriteLine($"Saved protected package: {protectedPath}");
 Console.WriteLine($"Modify password authored: {authoredProtection}");
 Console.WriteLine($"Protection detected after reload: {wasProtected}");
-Console.WriteLine("ModifyProtection is currently exposed as a public model but is not serialized for newly generated packages.");
 Console.WriteLine($"Saved cleared package: {clearedPath}");
