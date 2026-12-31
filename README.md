@@ -517,7 +517,7 @@ This repository contains **runnable console examples** for DRIT.Presentation. Th
 
 Each example is a standalone console project. Open the individual `.csproj` in Visual Studio 2022 (17.10+) or build from the command line.
 
-The examples reference the **DRIT.Presentation**, **DRIT.Pdf**, and **DRIT.Drawing** NuGet packages from the rolling `26.*` line. The exact versions resolved during validation are recorded in release notes.
+The examples reference the **DRIT.Presentation**, **DRIT.Pdf**, and **DRIT.Drawing** NuGet packages from the rolling `26.*` line.
 
 ```bash
 cd GettingStarted
